@@ -39,16 +39,6 @@ locals {
     },
   ]
 
-  # identity/* because SES also checks the external recipient's identity: see README.
-  secrets_manager_rotation_check_statement = [
-    {
-      Sid      = "SendRotationReminderEmail"
-      Effect   = "Allow"
-      Action   = "ses:SendEmail"
-      Resource = "arn:aws:ses:${local.aws_region}:${data.aws_caller_identity.current.account_id}:identity/*"
-    },
-  ]
-
   aws_policies = {
     # No AWS resources: state access and the one secret group with Stalwart's API token and SES username.
     stalwart-config = {
@@ -801,12 +791,9 @@ locals {
     }
 
     secrets-manager = {
-      state_key = "secrets-manager/terraform.tfstate"
-      apply_policy_statements = concat(
-        local.secrets_manager_statements,
-        local.secrets_manager_rotation_check_statement,
-      )
-      plan_policy_statements = local.secrets_manager_statements
+      state_key               = "secrets-manager/terraform.tfstate"
+      apply_policy_statements = local.secrets_manager_statements
+      plan_policy_statements  = local.secrets_manager_statements
     }
 
     # No Terraform: the role only reads the App credentials and the GHCR pull token at run time. state_key is the module's baseline, never written.

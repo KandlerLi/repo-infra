@@ -236,16 +236,11 @@ entries recur there, almost all found live as an AccessDenied:
 **Where `Resource = "*"` is unavoidable.** CloudFront distributions and
 OAC; anything whose ID only exists after creation (`acm:RequestCertificate`,
 budget creation, Route53 health checks, `kms:CreateKey`); `kms:ListAliases`;
-SES v1 identity actions (denied under identity-ARN scoping even with the
-right ARN, confirmed three times); and `ses:SendEmail` for the
-rotation-reminder mail, scoped to `identity/*` because SES also checks
-the external recipient's identity ARN, which this account can never own.
-The action stays exactly `ses:SendEmail`.
+and SES v1 identity actions (denied under identity-ARN scoping even with
+the right ARN, confirmed three times).
 
 **Design choices.**
 
-- Write access for scheduled jobs (the rotation reminder) is apply-only and in its own statement, so a leaked
-  token reaches exactly that one permission.
 - `secrets-manager`'s CI only creates and describes empty containers
   under its three name prefixes, never touching a secret value.
 - IAM-user statements (`dyndns`' ACME user, `ses-relay`'s SMTP user) are
