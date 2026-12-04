@@ -61,10 +61,11 @@ home-infra-docs:
   required_status_check_contexts:
     - "gitleaks / Gitleaks secret scan"
 
-# Private on purpose: issues name unfixed weaknesses and unrotated secrets.
+# Archived 2026-12-04, work moved to Vikunja (ADR 0039). Private: issues name unfixed weaknesses.
 home-infra-tracker:
   visibility: private
   branch_protection_enabled: false
+  archived: true
 
 # Archived, kept for its handovers. Unarchive before changing any setting below.
 home-infra-ai-context:

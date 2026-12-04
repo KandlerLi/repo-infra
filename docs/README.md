@@ -12,16 +12,15 @@ absorbing what was previously a separate `aws-account-bootstrap` root.
 Managed repositories are declared in `config.yml`. Each key becomes a GitHub
 repository managed through the shared `./modules/repo` module. Every repo
 in the workspace is there: public with full branch protection, except
-`home-infra-tracker` (private, no code, no branch protection), `fritzbox`
-(private; GitHub's free plan offers no branch protection on private repos)
-and the archived `home-infra-ai-context`. Self-hosted runners, required checks and
+`fritzbox` (private; GitHub's free plan offers no branch protection on
+private repos) and the archived, private `home-infra-ai-context` and
+`home-infra-tracker`. Self-hosted runners, required checks and
 AWS deploy roles are set per entry. What each repo is for:
 [`home-infra-docs`' `repositories.md`](https://github.com/KandlerLi/home-infra-docs/blob/main/docs/repositories.md).
 
-`home-infra-tracker`'s issue labels are managed in `tracker.tf` with the
-authoritative `github_issue_labels`: any label that exists only on GitHub is
-deleted by the next apply, and with it from every issue (it happened on
-2026-10-26). Add a label here first, then use it.
+`home-infra-tracker` was archived on 2026-12-04; open work lives in Vikunja
+since (ADR 0039). `tracker.tf` only takes its labels out of Terraform
+without deleting them, so the archived issues keep theirs.
 
 Branch protection is a **hardcoded baseline applied to every managed
 repository**, not opt-in — every `config.yml` entry gets one, matching the
@@ -56,7 +55,7 @@ GitHub side (always):
   `main`) before this actually takes effect.
 - `github_branch_protection` — the baseline described above, applied when
   `branch_protection_enabled` is true (the default; false for repos without
-  code, like `home-infra-tracker`): no force-pushes or deletions on the default branch,
+  code): no force-pushes or deletions on the default branch,
   required linear history, required signed commits, required conversation
   resolution, admin enforcement (nobody, including the owner, can bypass),
   `required_approving_review_count = 0` native reviews (GitHub cannot let a
