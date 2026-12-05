@@ -111,8 +111,11 @@ fritzbox:
   branch_protection_enabled: false
 
 # Household budget web app; GitHub-hosted CI builds and pushes its image to GHCR, deployed by k3s-apps. No AWS, no runner.
+# description and topics fill GitHub's About box; only repos meant to be found by others set them.
 tickbook:
   visibility: public
+  description: "Self-hosted household budget book: plan the month, tick entries off as they hit your account, and always know where your money stands."
+  topics: [self-hosted, budget, budgeting, personal-finance, household-budget, finance, money, sankey-diagram, fastapi, htmx, sqlite, docker]
   required_status_check_contexts:
     - "Test"
     - "trivy-config / Trivy config scan"

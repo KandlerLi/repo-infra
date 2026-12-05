@@ -20,6 +20,18 @@ variable "archived" {
   default     = false
 }
 
+variable "description" {
+  description = "The repository's About text on GitHub. Null leaves it unmanaged."
+  type        = string
+  default     = null
+}
+
+variable "topics" {
+  description = "The repository's About topics on GitHub. Null leaves them unmanaged."
+  type        = list(string)
+  default     = null
+}
+
 variable "visibility" {
   description = "GitHub repository visibility"
   type        = string
