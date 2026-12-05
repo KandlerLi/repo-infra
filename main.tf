@@ -27,6 +27,8 @@ module "repo" {
   visibility                     = try(each.value.visibility, "public")
   branch_protection_enabled      = try(each.value.branch_protection_enabled, true)
   archived                       = try(each.value.archived, false)
+  description                    = try(each.value.description, null)
+  topics                         = try(each.value.topics, null)
 
   aws = try(local.aws_policies[each.key], null) == null ? null : merge(
     local.aws_policies[each.key],
