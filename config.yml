@@ -109,3 +109,11 @@ terraform-provider-fritzbox:
 fritzbox:
   visibility: private
   branch_protection_enabled: false
+
+# Household budget web app; GitHub-hosted CI builds and pushes its image to GHCR, deployed by k3s-apps. No AWS, no runner.
+tickbook:
+  visibility: public
+  required_status_check_contexts:
+    - "Test"
+    - "trivy-config / Trivy config scan"
+    - "gitleaks / Gitleaks secret scan"
