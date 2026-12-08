@@ -120,3 +120,8 @@ tickbook:
     - "Test"
     - "trivy-config / Trivy config scan"
     - "gitleaks / Gitleaks secret scan"
+
+# Mail client source (Tauri/Rust), GitHub-hosted CI only. Private until the name's trademark check; free plan: no branch protection.
+stillpost:
+  visibility: private
+  branch_protection_enabled: false
