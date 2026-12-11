@@ -121,10 +121,17 @@ tickbook:
     - "trivy-config / Trivy config scan"
     - "gitleaks / Gitleaks secret scan"
 
-# Dockpost (formerly stillpost): mail client source (Tauri/Rust), GitHub-hosted CI only. Private until the name's trademark check; free plan: no branch protection.
+# Dockpost (formerly stillpost): mail client source (Tauri/Rust), GitHub-hosted CI only.
 dockpost:
-  visibility: private
-  branch_protection_enabled: false
+  visibility: public
+  description: "Open-source, add-on based mail client for JMAP servers and Outlook.com, with calendar and tasks. Tauri, Rust and Svelte."
+  topics: [email-client, mail-client, jmap, caldav, calendar, tasks, tauri, rust, svelte, webassembly, wasm-components, add-ons]
+  required_status_check_contexts:
+    - "UI"
+    - "Rust"
+    - "Dependency audit"
+    - "trivy-config / Trivy config scan"
+    - "gitleaks / Gitleaks secret scan"
 
 # Dockpost's domain and website (Route 53 zone for dockpost.org), applied by CI with its own role.
 dockpost-site:
