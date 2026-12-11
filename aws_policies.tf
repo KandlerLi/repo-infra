@@ -815,24 +815,162 @@ locals {
 
       apply_policy_statements = [
         {
-          Sid    = "ManageDockpostZone"
+          # Bucket lifecycle and the deploy's s3 sync.
+          Sid    = "ManageSiteBucket"
+          Effect = "Allow"
+          Action = "s3:*"
+          Resource = [
+            "arn:aws:s3:::dockpost.org",
+            "arn:aws:s3:::dockpost.org/*",
+          ]
+        },
+        {
+          # s3 sync's PutObject needs GenerateDataKey now that the bucket uses the shared key.
+          Sid      = "UseSharedKmsKeyForSiteBucket"
+          Effect   = "Allow"
+          Action   = ["kms:GenerateDataKey*", "kms:Decrypt", "kms:DescribeKey"]
+          Resource = data.aws_kms_alias.shared.target_key_arn
+        },
+        {
+          # For website's alias/shared lookup; ListAliases has no resource-level scoping.
+          Sid      = "ListKmsAliasesForSiteBucket"
+          Effect   = "Allow"
+          Action   = "kms:ListAliases"
+          Resource = "*"
+        },
+        {
+          # CloudFront has no resource-level scoping for distributions and OAC.
+          Sid    = "ManageCloudFront"
           Effect = "Allow"
           Action = [
+            "cloudfront:CreateDistribution",
+            "cloudfront:GetDistribution",
+            "cloudfront:UpdateDistribution",
+            "cloudfront:DeleteDistribution",
+            "cloudfront:TagResource",
+            "cloudfront:UntagResource",
+            "cloudfront:ListTagsForResource",
+            "cloudfront:CreateOriginAccessControl",
+            "cloudfront:GetOriginAccessControl",
+            "cloudfront:UpdateOriginAccessControl",
+            "cloudfront:DeleteOriginAccessControl",
+          ]
+          Resource = "*"
+        },
+        {
+          Sid    = "ManageCloudFrontInvalidations"
+          Effect = "Allow"
+          Action = [
+            "cloudfront:CreateInvalidation",
+            "cloudfront:GetInvalidation",
+            "cloudfront:ListInvalidations",
+          ]
+          Resource = "arn:aws:cloudfront::${data.aws_caller_identity.current.account_id}:distribution/*"
+        },
+        {
+          # The certificate ARN only exists after the call succeeds.
+          Sid      = "RequestCertificate"
+          Effect   = "Allow"
+          Action   = "acm:RequestCertificate"
+          Resource = "*"
+        },
+        {
+          Sid    = "ManageCertificate"
+          Effect = "Allow"
+          Action = [
+            "acm:DescribeCertificate",
+            "acm:GetCertificate",
+            "acm:DeleteCertificate",
+            "acm:AddTagsToCertificate",
+            "acm:RemoveTagsFromCertificate",
+            "acm:ListTagsForCertificate",
+          ]
+          Resource = "arn:aws:acm:us-east-1:${data.aws_caller_identity.current.account_id}:certificate/*"
+        },
+        {
+          Sid    = "ManageDns"
+          Effect = "Allow"
+          Action = [
+            "route53:ChangeResourceRecordSets",
             "route53:GetHostedZone",
+            "route53:ListResourceRecordSets",
             "route53:ListTagsForResource",
             "route53:ChangeTagsForResource",
             "route53:UpdateHostedZoneComment",
           ]
           Resource = "arn:aws:route53:::hostedzone/Z00571601B52F7I0TD9HI"
         },
+        {
+          Sid      = "ReadDnsChanges"
+          Effect   = "Allow"
+          Action   = "route53:GetChange"
+          Resource = "arn:aws:route53:::change/*"
+        },
       ]
 
       plan_policy_statements = [
         {
-          Sid    = "ReadDockpostZone"
+          # The provider's bucket read checks every bucket-level setting on refresh: see README.
+          Sid    = "ReadSiteBucket"
+          Effect = "Allow"
+          Action = [
+            "s3:GetAccelerateConfiguration",
+            "s3:GetBucketAcl",
+            "s3:GetBucketCORS",
+            "s3:GetBucketLocation",
+            "s3:GetBucketLogging",
+            "s3:GetBucketObjectLockConfiguration",
+            "s3:GetBucketOwnershipControls",
+            "s3:GetBucketPolicy",
+            "s3:GetBucketPublicAccessBlock",
+            "s3:GetBucketRequestPayment",
+            "s3:GetBucketTagging",
+            "s3:GetBucketVersioning",
+            "s3:GetBucketWebsite",
+            "s3:GetEncryptionConfiguration",
+            "s3:GetLifecycleConfiguration",
+            "s3:GetReplicationConfiguration",
+            "s3:ListBucket",
+          ]
+          Resource = ["arn:aws:s3:::dockpost.org"]
+        },
+        {
+          Sid      = "DescribeSharedKmsKeyForSiteBucket"
+          Effect   = "Allow"
+          Action   = "kms:DescribeKey"
+          Resource = data.aws_kms_alias.shared.target_key_arn
+        },
+        {
+          Sid      = "ListKmsAliasesForSiteBucket"
+          Effect   = "Allow"
+          Action   = "kms:ListAliases"
+          Resource = "*"
+        },
+        {
+          Sid    = "ReadCloudFront"
+          Effect = "Allow"
+          Action = [
+            "cloudfront:GetDistribution",
+            "cloudfront:ListTagsForResource",
+            "cloudfront:GetOriginAccessControl",
+          ]
+          Resource = "*"
+        },
+        {
+          Sid    = "ReadCertificate"
+          Effect = "Allow"
+          Action = [
+            "acm:DescribeCertificate",
+            "acm:ListTagsForCertificate",
+          ]
+          Resource = "arn:aws:acm:us-east-1:${data.aws_caller_identity.current.account_id}:certificate/*"
+        },
+        {
+          Sid    = "ReadDns"
           Effect = "Allow"
           Action = [
             "route53:GetHostedZone",
+            "route53:ListResourceRecordSets",
             "route53:ListTagsForResource",
           ]
           Resource = "arn:aws:route53:::hostedzone/Z00571601B52F7I0TD9HI"
