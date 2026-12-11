@@ -79,8 +79,13 @@ module "org_repo" {
   aws_account_id    = data.aws_caller_identity.current.account_id
 }
 
-# The repository was transferred to the dockpost organization by hand; drop once applied.
+# The repositories were transferred to the dockpost organization by hand; drop once applied.
 moved {
   from = module.repo["dockpost"]
   to   = module.org_repo["dockpost"]
+}
+
+moved {
+  from = module.repo["dockpost-site"]
+  to   = module.org_repo["dockpost-site"]
 }
