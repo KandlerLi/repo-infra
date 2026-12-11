@@ -128,6 +128,8 @@ resource "github_actions_repository_permissions" "this" {
       # Matched by exact path, so each gha-common workflow needs its own entry.
       "KandlerLi/gha-common/.github/workflows/trivy-image.yml@*",
       "KandlerLi/gha-common/.github/workflows/gitleaks.yml@*",
+      # Called by terraform-checks.yml and terraform-apply.yml; only callers outside KandlerLi need it listed.
+      "KandlerLi/gha-common/.github/workflows/build-ci-image.yml@*",
       # Transitively called actions count too, not just the reusable workflow.
       "aquasecurity/trivy-action@*",
       # trivy-action's own nested actions.
