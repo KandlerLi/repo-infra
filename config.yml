@@ -125,3 +125,13 @@ tickbook:
 dockpost:
   visibility: private
   branch_protection_enabled: false
+
+# Dockpost's domain and website (Route 53 zone for dockpost.org), applied by CI with its own role.
+dockpost-site:
+  visibility: public
+  description: "The dockpost.org domain and website of Dockpost, the open-source, add-on based mail client."
+  topics: [dockpost, website, terraform, route53]
+  required_status_check_contexts:
+    - "terraform / Validate"
+    - "trivy-config / Trivy config scan"
+    - "gitleaks / Gitleaks secret scan"
