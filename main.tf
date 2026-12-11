@@ -31,6 +31,7 @@ module "repo" {
   branch_protection_enabled      = try(each.value.branch_protection_enabled, true)
   archived                       = try(each.value.archived, false)
   description                    = try(each.value.description, null)
+  homepage_url                   = try(each.value.homepage_url, null)
   topics                         = try(each.value.topics, null)
 
   aws = try(local.aws_policies[each.key], null) == null ? null : merge(
@@ -65,6 +66,7 @@ module "org_repo" {
   branch_protection_enabled      = try(each.value.branch_protection_enabled, true)
   archived                       = try(each.value.archived, false)
   description                    = try(each.value.description, null)
+  homepage_url                   = try(each.value.homepage_url, null)
   topics                         = try(each.value.topics, null)
 
   aws = try(local.aws_policies[each.key], null) == null ? null : merge(
