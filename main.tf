@@ -41,14 +41,3 @@ module "repo" {
   oidc_provider_arn = aws_iam_openid_connect_provider.github.arn
   aws_account_id    = data.aws_caller_identity.current.account_id
 }
-
-# Renamed in place (GitHub redirects the old name); drop once applied.
-moved {
-  from = module.repo["stillpost"]
-  to   = module.repo["dockpost"]
-}
-
-moved {
-  from = terraform_data.pr_creation_policy["stillpost"]
-  to   = terraform_data.pr_creation_policy["dockpost"]
-}
