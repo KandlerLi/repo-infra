@@ -18,6 +18,15 @@ private repos) and the archived, private `home-infra-ai-context` and
 AWS deploy roles are set per entry. What each repo is for:
 [`home-infra-docs`' `repositories.md`](https://github.com/KandlerLi/home-infra-docs/blob/main/docs/repositories.md).
 
+Repositories live under `KandlerLi` unless their entry sets `owner: dockpost`:
+those belong to the `dockpost` organization and go through `module.org_repo`,
+the same module with the `github.dockpost` provider (a module's provider can't
+vary per `for_each` instance, hence the second block). Terraform can't move a
+repository between owners: transfer it by hand first (*Settings* → *Transfer*),
+then apply with `owner:` set and a `moved` block from `module.repo[...]` to
+`module.org_repo[...]`. For a repository with an AWS role, the same apply updates its roles' OIDC
+trust, because the subject names the owner.
+
 `home-infra-tracker` was archived on 2026-12-04; open work lives in Vikunja
 since (ADR 0039). `tracker.tf` only takes its labels out of Terraform
 without deleting them, so the archived issues keep theirs.

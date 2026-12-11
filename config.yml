@@ -121,8 +121,9 @@ tickbook:
     - "trivy-config / Trivy config scan"
     - "gitleaks / Gitleaks secret scan"
 
-# Dockpost (formerly stillpost): mail client source (Tauri/Rust), GitHub-hosted CI only.
+# Dockpost (formerly stillpost): mail client source (Tauri/Rust), GitHub-hosted CI only. Lives in the dockpost organization.
 dockpost:
+  owner: dockpost
   visibility: public
   extra_allowed_actions:
     - "actions/setup-node@*"

@@ -1,7 +1,10 @@
 # Settings the provider can't manage (issue #3198): read live, fix via gh api only on drift. See README.
 
 locals {
-  github_owner = "KandlerLi"
+  repo_names = merge(
+    { for name, repo in module.repo : name => repo.name },
+    { for name, repo in module.org_repo : name => repo.name },
+  )
 
   # GitHub rejects the fork-approval endpoint for private repos.
   public_repositories = {
@@ -16,7 +19,7 @@ data "external" "pr_creation_policy" {
 
   program = [
     "sh", "-c", <<-EOT
-      repo="repos/${local.github_owner}/${module.repo[each.key].name}"
+      repo="repos/${local.owners[each.key]}/${local.repo_names[each.key]}"
       if gh api "$repo" --silent 2>&1 | grep -q "HTTP 404"; then
         echo '{"policy": "repository missing"}'
       else
@@ -32,7 +35,7 @@ resource "terraform_data" "pr_creation_policy" {
   triggers_replace = data.external.pr_creation_policy[each.key].result.policy == "collaborators_only"
 
   provisioner "local-exec" {
-    command = "gh api --method PATCH repos/${local.github_owner}/${each.key} -f pull_request_creation_policy=collaborators_only --silent"
+    command = "gh api --method PATCH repos/${local.owners[each.key]}/${each.key} -f pull_request_creation_policy=collaborators_only --silent"
   }
 }
 
@@ -42,7 +45,7 @@ data "external" "fork_pr_approval" {
 
   program = [
     "sh", "-c", <<-EOT
-      repo="repos/${local.github_owner}/${module.repo[each.key].name}"
+      repo="repos/${local.owners[each.key]}/${local.repo_names[each.key]}"
       if gh api "$repo" --silent 2>&1 | grep -q "HTTP 404"; then
         echo '{"policy": "repository missing"}'
       elif [ "$(gh api "$repo" --jq .private)" = "true" ]; then
@@ -60,6 +63,6 @@ resource "terraform_data" "fork_pr_approval" {
   triggers_replace = data.external.fork_pr_approval[each.key].result.policy == "all_external_contributors"
 
   provisioner "local-exec" {
-    command = "gh api --method PUT repos/${local.github_owner}/${each.key}/actions/permissions/fork-pr-contributor-approval -f approval_policy=all_external_contributors --silent"
+    command = "gh api --method PUT repos/${local.owners[each.key]}/${each.key}/actions/permissions/fork-pr-contributor-approval -f approval_policy=all_external_contributors --silent"
   }
 }

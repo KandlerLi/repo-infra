@@ -28,3 +28,9 @@ terraform {
 provider "aws" {
   region = "eu-central-1"
 }
+
+# The default github provider manages the KandlerLi repositories (owner from GITHUB_TOKEN).
+provider "github" {
+  alias = "dockpost"
+  owner = "dockpost"
+}
