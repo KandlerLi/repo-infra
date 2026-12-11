@@ -141,8 +141,9 @@ dockpost:
     - "trivy-config / Trivy config scan"
     - "gitleaks / Gitleaks secret scan"
 
-# Dockpost's domain and website (Route 53 zone for dockpost.org), applied by CI with its own role.
+# Dockpost's domain and website (Route 53 zone for dockpost.org), applied by CI with its own role. Lives in the dockpost organization.
 dockpost-site:
+  owner: dockpost
   visibility: public
   description: "The dockpost.org domain and website of Dockpost, the open-source, add-on based mail client."
   topics: [dockpost, website, terraform, route53]
