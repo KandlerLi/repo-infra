@@ -135,6 +135,8 @@ dockpost:
     - "UI"
     - "Rust"
     - "Dependency audit"
+    - "Integration (Stalwart)"
+    - "End-to-end"
     - "trivy-config / Trivy config scan"
     - "gitleaks / Gitleaks secret scan"
 
