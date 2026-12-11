@@ -809,5 +809,35 @@ locals {
       ]
       plan_policy_statements = []
     }
+
+    dockpost-site = {
+      state_key = "dockpost-site/terraform.tfstate"
+
+      apply_policy_statements = [
+        {
+          Sid    = "ManageDockpostZone"
+          Effect = "Allow"
+          Action = [
+            "route53:GetHostedZone",
+            "route53:ListTagsForResource",
+            "route53:ChangeTagsForResource",
+            "route53:UpdateHostedZoneComment",
+          ]
+          Resource = "arn:aws:route53:::hostedzone/Z00571601B52F7I0TD9HI"
+        },
+      ]
+
+      plan_policy_statements = [
+        {
+          Sid    = "ReadDockpostZone"
+          Effect = "Allow"
+          Action = [
+            "route53:GetHostedZone",
+            "route53:ListTagsForResource",
+          ]
+          Resource = "arn:aws:route53:::hostedzone/Z00571601B52F7I0TD9HI"
+        },
+      ]
+    }
   }
 }
