@@ -1,10 +1,11 @@
 resource "github_repository" "this" {
   name = var.repository_name
 
-  visibility  = var.visibility
-  archived    = var.archived
-  description = var.description
-  topics      = var.topics
+  visibility   = var.visibility
+  archived     = var.archived
+  description  = var.description
+  homepage_url = var.homepage_url
+  topics       = var.topics
 
   has_projects           = true
   delete_branch_on_merge = true

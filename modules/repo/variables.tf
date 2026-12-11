@@ -26,6 +26,12 @@ variable "description" {
   default     = null
 }
 
+variable "homepage_url" {
+  description = "The repository's About website on GitHub. Null leaves it unmanaged."
+  type        = string
+  default     = null
+}
+
 variable "topics" {
   description = "The repository's About topics on GitHub. Null leaves them unmanaged."
   type        = list(string)

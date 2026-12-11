@@ -124,6 +124,7 @@ tickbook:
 # Dockpost (formerly stillpost): mail client source (Tauri/Rust), GitHub-hosted CI only. Lives in the dockpost organization.
 dockpost:
   owner: dockpost
+  homepage_url: "https://dockpost.org"
   visibility: public
   extra_allowed_actions:
     - "actions/setup-node@*"
@@ -144,6 +145,7 @@ dockpost:
 # Dockpost's domain and website (Route 53 zone for dockpost.org), applied by CI with its own role. Lives in the dockpost organization.
 dockpost-site:
   owner: dockpost
+  homepage_url: "https://dockpost.org"
   visibility: public
   description: "The dockpost.org domain and website of Dockpost, the open-source, add-on based mail client."
   topics: [dockpost, website, terraform, route53]
