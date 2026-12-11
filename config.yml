@@ -124,6 +124,11 @@ tickbook:
 # Dockpost (formerly stillpost): mail client source (Tauri/Rust), GitHub-hosted CI only.
 dockpost:
   visibility: public
+  extra_allowed_actions:
+    - "actions/setup-node@*"
+    - "Swatinem/rust-cache@*"
+    - "EmbarkStudios/cargo-deny-action@*"
+    - "tauri-apps/tauri-action@*"
   description: "Open-source, add-on based mail client for JMAP servers and Outlook.com, with calendar and tasks. Tauri, Rust and Svelte."
   topics: [email-client, mail-client, jmap, caldav, calendar, tasks, tauri, rust, svelte, webassembly, wasm-components, add-ons]
   required_status_check_contexts:
