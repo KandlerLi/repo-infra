@@ -144,16 +144,18 @@ dockpost:
     - "gitleaks / Gitleaks secret scan"
 
 # Dockpost's mail view add-on, moved out of dockpost (dockpost/dockpost#100). Lives in the dockpost organization.
-# Protection follows once its history and CI are pushed.
 dockmail:
   owner: dockpost
   homepage_url: "https://dockpost.org"
   visibility: public
-  branch_protection_enabled: false
   extra_allowed_actions:
     - "actions/setup-node@*"
   description: "The mail view of Dockpost, the open-source, add-on based mail client: a Svelte add-on built on @dockpost/sdk."
   topics: [dockpost, dockpost-addon, email-client, svelte]
+  required_status_check_contexts:
+    - "Build"
+    - "trivy-config / Trivy config scan"
+    - "gitleaks / Gitleaks secret scan"
 
 # Dockpost's calendar view add-on, moved out of dockpost (dockpost/dockpost#100). Lives in the dockpost organization.
 dockcalendar:
