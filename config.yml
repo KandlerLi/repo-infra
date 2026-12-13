@@ -156,28 +156,32 @@ dockmail:
   topics: [dockpost, dockpost-addon, email-client, svelte]
 
 # Dockpost's calendar view add-on, moved out of dockpost (dockpost/dockpost#100). Lives in the dockpost organization.
-# Protection follows once its history and CI are pushed.
 dockcalendar:
   owner: dockpost
   homepage_url: "https://dockpost.org"
   visibility: public
-  branch_protection_enabled: false
   extra_allowed_actions:
     - "actions/setup-node@*"
   description: "The calendar view of Dockpost, the open-source, add-on based mail client: a Svelte add-on built on @dockpost/sdk."
   topics: [dockpost, dockpost-addon, calendar, svelte]
+  required_status_check_contexts:
+    - "Build"
+    - "trivy-config / Trivy config scan"
+    - "gitleaks / Gitleaks secret scan"
 
 # Dockpost's tasks view add-on, moved out of dockpost (dockpost/dockpost#100). Lives in the dockpost organization.
-# Protection follows once its history and CI are pushed.
 docktasks:
   owner: dockpost
   homepage_url: "https://dockpost.org"
   visibility: public
-  branch_protection_enabled: false
   extra_allowed_actions:
     - "actions/setup-node@*"
   description: "The tasks view of Dockpost, the open-source, add-on based mail client: a Svelte add-on built on @dockpost/sdk."
   topics: [dockpost, dockpost-addon, tasks, svelte]
+  required_status_check_contexts:
+    - "Build"
+    - "trivy-config / Trivy config scan"
+    - "gitleaks / Gitleaks secret scan"
 
 # Dockpost's JMAP provider add-on, moved out of dockpost (dockpost/dockpost#100). Lives in the dockpost organization.
 # Protection follows once its history and CI are pushed.
