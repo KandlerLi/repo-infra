@@ -131,6 +131,7 @@ dockpost:
     - "Swatinem/rust-cache@*"
     - "EmbarkStudios/cargo-deny-action@*"
     - "tauri-apps/tauri-action@*"
+    - "rust-lang/crates-io-auth-action@*"
   description: "Open-source, add-on based mail client for JMAP servers and Outlook.com, with calendar and tasks. Tauri, Rust and Svelte."
   topics: [email-client, mail-client, jmap, caldav, calendar, tasks, tauri, rust, svelte, webassembly, wasm-components, add-ons]
   required_status_check_contexts:
@@ -141,6 +142,66 @@ dockpost:
     - "End-to-end"
     - "trivy-config / Trivy config scan"
     - "gitleaks / Gitleaks secret scan"
+
+# Dockpost's mail view add-on, moved out of dockpost (dockpost/dockpost#100). Lives in the dockpost organization.
+# Protection follows once its history and CI are pushed.
+dockmail:
+  owner: dockpost
+  homepage_url: "https://dockpost.org"
+  visibility: public
+  branch_protection_enabled: false
+  extra_allowed_actions:
+    - "actions/setup-node@*"
+  description: "The mail view of Dockpost, the open-source, add-on based mail client: a Svelte add-on built on @dockpost/sdk."
+  topics: [dockpost, dockpost-addon, email-client, svelte]
+
+# Dockpost's calendar view add-on, moved out of dockpost (dockpost/dockpost#100). Lives in the dockpost organization.
+# Protection follows once its history and CI are pushed.
+dockcalendar:
+  owner: dockpost
+  homepage_url: "https://dockpost.org"
+  visibility: public
+  branch_protection_enabled: false
+  extra_allowed_actions:
+    - "actions/setup-node@*"
+  description: "The calendar view of Dockpost, the open-source, add-on based mail client: a Svelte add-on built on @dockpost/sdk."
+  topics: [dockpost, dockpost-addon, calendar, svelte]
+
+# Dockpost's tasks view add-on, moved out of dockpost (dockpost/dockpost#100). Lives in the dockpost organization.
+# Protection follows once its history and CI are pushed.
+docktasks:
+  owner: dockpost
+  homepage_url: "https://dockpost.org"
+  visibility: public
+  branch_protection_enabled: false
+  extra_allowed_actions:
+    - "actions/setup-node@*"
+  description: "The tasks view of Dockpost, the open-source, add-on based mail client: a Svelte add-on built on @dockpost/sdk."
+  topics: [dockpost, dockpost-addon, tasks, svelte]
+
+# Dockpost's JMAP provider add-on, moved out of dockpost (dockpost/dockpost#100). Lives in the dockpost organization.
+# Protection follows once its history and CI are pushed.
+dockjmap:
+  owner: dockpost
+  homepage_url: "https://dockpost.org"
+  visibility: public
+  branch_protection_enabled: false
+  extra_allowed_actions:
+    - "Swatinem/rust-cache@*"
+  description: "The JMAP provider of Dockpost, the open-source, add-on based mail client: a Rust WebAssembly component."
+  topics: [dockpost, dockpost-addon, jmap, caldav, rust, webassembly, wasm-components]
+
+# Dockpost's Outlook.com (Microsoft Graph) provider add-on, moved out of dockpost (dockpost/dockpost#100). Lives in the dockpost organization.
+# Protection follows once its history and CI are pushed.
+dockoutlook:
+  owner: dockpost
+  homepage_url: "https://dockpost.org"
+  visibility: public
+  branch_protection_enabled: false
+  extra_allowed_actions:
+    - "Swatinem/rust-cache@*"
+  description: "The Outlook.com (Microsoft Graph) provider of Dockpost, the open-source, add-on based mail client: a Rust WebAssembly component."
+  topics: [dockpost, dockpost-addon, outlook, microsoft-graph, rust, webassembly, wasm-components]
 
 # Dockpost's domain and website (Route 53 zone for dockpost.org), applied by CI with its own role. Lives in the dockpost organization.
 dockpost-site:
