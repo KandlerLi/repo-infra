@@ -230,3 +230,11 @@ dockpost-site:
     - "terraform / Validate"
     - "trivy-config / Trivy config scan"
     - "gitleaks / Gitleaks secret scan"
+
+# The dockpost organization's profile page (profile/README.md). Lives in the dockpost organization.
+.github:
+  owner: dockpost
+  homepage_url: "https://dockpost.org"
+  visibility: public
+  description: "Profile page of the Dockpost organization."
+  branch_protection_enabled: false
