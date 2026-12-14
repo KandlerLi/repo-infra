@@ -186,16 +186,21 @@ docktasks:
     - "gitleaks / Gitleaks secret scan"
 
 # Dockpost's JMAP provider add-on, moved out of dockpost (dockpost/dockpost#100). Lives in the dockpost organization.
-# Protection follows once its history and CI are pushed.
 dockjmap:
   owner: dockpost
   homepage_url: "https://dockpost.org"
   visibility: public
-  branch_protection_enabled: false
   extra_allowed_actions:
     - "Swatinem/rust-cache@*"
+    - "EmbarkStudios/cargo-deny-action@*"
   description: "The JMAP provider of Dockpost, the open-source, add-on based mail client: a Rust WebAssembly component."
   topics: [dockpost, dockpost-addon, jmap, caldav, rust, webassembly, wasm-components]
+  required_status_check_contexts:
+    - "Build"
+    - "Dependency audit"
+    - "Integration (Stalwart)"
+    - "trivy-config / Trivy config scan"
+    - "gitleaks / Gitleaks secret scan"
 
 # Dockpost's Outlook.com (Microsoft Graph) provider add-on, moved out of dockpost (dockpost/dockpost#100). Lives in the dockpost organization.
 # Protection follows once its history and CI are pushed.
