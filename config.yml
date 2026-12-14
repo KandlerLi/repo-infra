@@ -237,4 +237,3 @@ dockpost-site:
   homepage_url: "https://dockpost.org"
   visibility: public
   description: "Profile page of the Dockpost organization."
-  branch_protection_enabled: false
