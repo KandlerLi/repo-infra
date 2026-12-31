@@ -181,6 +181,30 @@ docktasks:
     - "trivy-config / Trivy config scan"
     - "gitleaks / Gitleaks secret scan"
 
+# Dockpost's contacts view add-on (dockpost/dockpost#231). Lives in the dockpost organization.
+# Protection follows once its CI is pushed.
+dockcontacts:
+  owner: dockpost
+  homepage_url: "https://dockpost.org"
+  visibility: public
+  branch_protection_enabled: false
+  extra_allowed_actions:
+    - "actions/setup-node@*"
+  description: "The contacts view of Dockpost, the open-source, add-on based mail client: a Svelte add-on built on @dockpost/sdk."
+  topics: [dockpost, dockpost-addon, contacts, svelte]
+
+# Dockpost's newsletters view add-on (dockpost/dockpost#233). Lives in the dockpost organization.
+# Protection follows once its CI is pushed.
+docknewsletters:
+  owner: dockpost
+  homepage_url: "https://dockpost.org"
+  visibility: public
+  branch_protection_enabled: false
+  extra_allowed_actions:
+    - "actions/setup-node@*"
+  description: "The newsletter overview of Dockpost, the open-source, add-on based mail client: a Svelte add-on built on @dockpost/sdk."
+  topics: [dockpost, dockpost-addon, newsletters, svelte]
+
 # Dockpost's JMAP provider add-on, moved out of dockpost (dockpost/dockpost#100). Lives in the dockpost organization.
 dockjmap:
   owner: dockpost
