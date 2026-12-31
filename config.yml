@@ -75,7 +75,6 @@ stalwart-config:
   runner: true
   required_status_check_contexts:
     - "Validate"
-    - "Terraform plan"
     - "trivy-config / Trivy config scan"
 
 # Argo CD manifests, no Terraform since 2026-11-15 (ADR 0032).
