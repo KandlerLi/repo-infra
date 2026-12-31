@@ -8,16 +8,6 @@ data "aws_kms_alias" "shared" {
 locals {
   aws_region = "eu-central-1"
 
-  # Apply-only, in its own statement: a leaked token can write exactly this one secret.
-  stalwart_config_secretsmanager_read_statements = [
-    {
-      Sid      = "ReadStalwartSecret"
-      Effect   = "Allow"
-      Action   = ["secretsmanager:GetSecretValue", "secretsmanager:DescribeSecret"]
-      Resource = "arn:aws:secretsmanager:${local.aws_region}:${data.aws_caller_identity.current.account_id}:secret:k3s-apps/stalwart-*"
-    },
-  ]
-
   # Empty containers only, never values. GetResourcePolicy and UpdateSecret: see README.
   secrets_manager_statements = [
     {
@@ -40,13 +30,6 @@ locals {
   ]
 
   aws_policies = {
-    # No AWS resources: state access and the one secret group with Stalwart's API token and SES username.
-    stalwart-config = {
-      state_key               = "stalwart-config/terraform.tfstate"
-      apply_policy_statements = local.stalwart_config_secretsmanager_read_statements
-      plan_policy_statements  = local.stalwart_config_secretsmanager_read_statements
-    }
-
     dyndns = {
       state_key = "dyndns/terraform.tfstate"
 
