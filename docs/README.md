@@ -135,26 +135,22 @@ skips every AWS resource for it.
 
 ## Adding a repository with a self-hosted GitHub Actions runner
 
-The runners themselves are k3s Pods from [`k3s-bootstrap`](https://github.com/KandlerLi/k3s-bootstrap)'s
-`modules/github_runner`, entirely separate from this Terraform root. This
-root only holds the `runner: true` convention key that says which
-repositories get one:
+The runners themselves are k3s Pods that ARC creates per job, deployed from
+[`k3s-bootstrap`](https://github.com/KandlerLi/k3s-bootstrap)'s `platform/apps/arc/`, entirely separate from
+this Terraform root. This root only holds the `runner: true` convention key
+that says which repositories get one:
 
 1. Add `runner: true` to the repository's entry in `config.yml`.
 2. In [`home-infra`](https://github.com/KandlerLi/home-infra), run
-   `.venv/bin/python scripts/sync_github_runner_repositories.py`. It
-   regenerates `k3s-bootstrap`'s `repositories.auto.tfvars.json` and
-   `home-infra`'s `ansible/inventory/group_vars/all/github_runner_repositories.yml`
-   (the GitHub runner exporter's repo list).
+   `.venv/bin/python scripts/sync_github_runner_repositories.py`. It writes
+   `k3s-bootstrap`'s `platform/apps/arc/scale-sets/`.
 3. Add the repository to the runner GitHub App's installation (GitHub →
    Settings → Applications → Installed GitHub Apps → the runner App →
    Configure → Repository access). It is installed on selected
    repositories only; without this, the scale set stays `Pending` and ARC
    logs a 403 on `actions/runners/registration-token`.
-4. Commit each diff in its own repo; apply `k3s-bootstrap`.
-5. Add the repository to the GitHub runner exporter's fine-grained token
-   (`secrets-manager`'s `home-infra/prometheus` runbook), then run
-   `home-infra`'s `site.yml`.
+4. Open the PR in `k3s-bootstrap`; after the merge, sync `platform-root` and
+   the new `arc-runners-<repo>` by hand on the platform Argo CD.
 
 This is a two-tool workflow by design: Terraform manages declarative GitHub/
 AWS state, but attaching a runner process to a repository is imperative and
