@@ -14,7 +14,7 @@ repository managed through the shared `./modules/repo` module. Every repo
 in the workspace is there: public with full branch protection, except
 `fritzbox` (private; GitHub's free plan offers no branch protection on
 private repos) and the archived, private `home-infra-ai-context` and
-`home-infra-tracker`. Self-hosted runners, required checks and
+`home-infra-tracker`. Required checks and
 AWS deploy roles are set per entry. What each repo is for:
 [`home-infra-docs`' `repositories.md`](https://github.com/KandlerLi/home-infra-docs/blob/main/docs/repositories.md).
 
@@ -40,7 +40,6 @@ repository with no CI has nothing to require):
 
 ```yaml
 dyndns:
-  runner: true
   required_status_check_contexts:
     - "terraform / Validate"
     - "trivy-config / Trivy config scan"
@@ -104,15 +103,6 @@ AWS side (only for repositories with an entry in `aws_policies.tf`, e.g.
   above, set from the real created role ARNs — not a guessed ARN string or a
   manually-pasted GitHub UI value
 
-Runner side: **not managed by Terraform at all**. A repository entry may set
-`runner: true`, but this module never reads that key — it exists purely as a
-convention for `home-infra`'s `scripts/sync_github_runner_repositories.py` to
-read (see "Adding a repository with a self-hosted GitHub Actions runner"
-below). Attaching a self-hosted runner to a repository is inherently
-imperative (obtain a registration token, run `config.sh` against the runner
-VM), which Terraform's GitHub provider has no resource for — only
-`github_actions_runner_group`, an org-level routing construct, exists there.
-
 ## Adding a new repository that deploys to AWS
 
 This is the workflow the consolidation exists for — one repository, one
@@ -132,30 +122,6 @@ This is the workflow the consolidation exists for — one repository, one
 A repository with no entry in `aws_policies.tf` (like `home-infra-docs`)
 gets no AWS role at all — `var.aws` is `null` and the module
 skips every AWS resource for it.
-
-## Adding a repository with a self-hosted GitHub Actions runner
-
-The runners themselves are k3s Pods that ARC creates per job, deployed from
-[`k3s-bootstrap`](https://github.com/KandlerLi/k3s-bootstrap)'s `platform/apps/arc/`, entirely separate from
-this Terraform root. This root only holds the `runner: true` convention key
-that says which repositories get one:
-
-1. Add `runner: true` to the repository's entry in `config.yml`.
-2. In [`home-infra`](https://github.com/KandlerLi/home-infra), run
-   `.venv/bin/python scripts/sync_github_runner_repositories.py`. It writes
-   `k3s-bootstrap`'s `platform/apps/arc/scale-sets/`.
-3. Add the repository to the runner GitHub App's installation (GitHub →
-   Settings → Applications → Installed GitHub Apps → the runner App →
-   Configure → Repository access). It is installed on selected
-   repositories only; without this, the scale set stays `Pending` and ARC
-   logs a 403 on `actions/runners/registration-token`.
-4. Open the PR in `k3s-bootstrap`; after the merge, sync `platform-root` and
-   the new `arc-runners-<repo>` by hand on the platform Argo CD.
-
-This is a two-tool workflow by design: Terraform manages declarative GitHub/
-AWS state, but attaching a runner process to a repository is imperative and
-stays with Ansible. `config.yml` is still the single place you decide which
-repositories exist and what they get.
 
 ## Adding a repository that already has manual configuration
 
@@ -260,7 +226,7 @@ the right ARN, confirmed three times).
 `pr_policy.tf` manages two settings `terraform-provider-github` has no
 resource for (upstream #3198): who may open a pull request, and which
 fork PRs need the owner's approval before their workflows run. Both keep
-strangers' code off the self-hosted runners every public repo here uses.
+strangers' code from running in these repos' workflows unreviewed.
 A data source reads the live value on every plan, and a `terraform_data`
 keyed on "is it correct?" runs the `gh api` fix only when it isn't, so
 plan shows drift and apply corrects it (a bare `local-exec` without the
