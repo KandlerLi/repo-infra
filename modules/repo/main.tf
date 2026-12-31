@@ -186,8 +186,7 @@ resource "aws_iam_role" "apply" {
   })
 
   lifecycle {
-    # false for one apply, to retire stalwart-config's roles; the next PR restores it.
-    prevent_destroy = false
+    prevent_destroy = true
   }
 }
 
@@ -213,8 +212,7 @@ resource "aws_iam_role" "plan" {
   })
 
   lifecycle {
-    # false for one apply, to retire stalwart-config's roles; the next PR restores it.
-    prevent_destroy = false
+    prevent_destroy = true
   }
 }
 
