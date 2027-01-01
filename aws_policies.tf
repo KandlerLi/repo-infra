@@ -556,43 +556,6 @@ locals {
             "arn:aws:sns:us-east-1:${data.aws_caller_identity.current.account_id}:homeserver-health-alerts:*",
           ]
         },
-        {
-          # Own CMK for the SNS topic (other region, trivy AWS-0095/0136); CreateKey needs "*".
-          Sid      = "CreateKmsKey"
-          Effect   = "Allow"
-          Action   = "kms:CreateKey"
-          Resource = "*"
-        },
-        {
-          Sid    = "ManageKmsKey"
-          Effect = "Allow"
-          Action = [
-            "kms:DescribeKey",
-            "kms:PutKeyPolicy",
-            "kms:GetKeyPolicy",
-            "kms:GetKeyRotationStatus",
-            "kms:EnableKeyRotation",
-            "kms:DisableKeyRotation",
-            "kms:TagResource",
-            "kms:UntagResource",
-            "kms:ListResourceTags",
-            "kms:ScheduleKeyDeletion",
-            "kms:CreateAlias",
-            "kms:DeleteAlias",
-            "kms:UpdateAlias",
-          ]
-          Resource = [
-            "arn:aws:kms:us-east-1:${data.aws_caller_identity.current.account_id}:key/*",
-            "arn:aws:kms:us-east-1:${data.aws_caller_identity.current.account_id}:alias/homeserver-health-check",
-          ]
-        },
-        {
-          # The aws_kms_alias resource needs this on refresh; no resource-level scoping.
-          Sid      = "ListKmsAliases"
-          Effect   = "Allow"
-          Action   = "kms:ListAliases"
-          Resource = "*"
-        },
       ]
 
       plan_policy_statements = [
@@ -628,26 +591,6 @@ locals {
             "arn:aws:sns:us-east-1:${data.aws_caller_identity.current.account_id}:homeserver-health-alerts",
             "arn:aws:sns:us-east-1:${data.aws_caller_identity.current.account_id}:homeserver-health-alerts:*",
           ]
-        },
-        {
-          Sid    = "ReadKmsKey"
-          Effect = "Allow"
-          Action = [
-            "kms:DescribeKey",
-            "kms:GetKeyPolicy",
-            "kms:GetKeyRotationStatus",
-            "kms:ListResourceTags",
-          ]
-          Resource = [
-            "arn:aws:kms:us-east-1:${data.aws_caller_identity.current.account_id}:key/*",
-            "arn:aws:kms:us-east-1:${data.aws_caller_identity.current.account_id}:alias/homeserver-health-check",
-          ]
-        },
-        {
-          Sid      = "ListKmsAliases"
-          Effect   = "Allow"
-          Action   = "kms:ListAliases"
-          Resource = "*"
         },
       ]
     }

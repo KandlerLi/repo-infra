@@ -206,7 +206,7 @@ entries recur there, almost all found live as an AccessDenied:
 
 **Where `Resource = "*"` is unavoidable.** CloudFront distributions and
 OAC; anything whose ID only exists after creation (`acm:RequestCertificate`,
-budget creation, Route53 health checks, `kms:CreateKey`); `kms:ListAliases`;
+budget creation, Route53 health checks); `kms:ListAliases`;
 and SES v1 identity actions (denied under identity-ARN scoping even with
 the right ARN, confirmed three times).
 
