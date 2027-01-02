@@ -115,6 +115,16 @@ tickbook:
     - "trivy-config / Trivy config scan"
     - "gitleaks / Gitleaks secret scan"
 
+# Local control for the 360 S7 robot vacuum; GitHub-hosted CI builds and pushes its image to GHCR. No AWS, no runner.
+kehoo:
+  visibility: public
+  description: "Control the 360 S7 robot vacuum from your own network, in the browser, without opening the robot."
+  topics: [self-hosted, robot-vacuum, 360-s7, local-control, home-automation, smart-home, mitmproxy, docker]
+  required_status_check_contexts:
+    - "Test"
+    - "trivy-config / Trivy config scan"
+    - "gitleaks / Gitleaks secret scan"
+
 # Dockpost (formerly stillpost): mail client source (Tauri/Rust), GitHub-hosted CI only. Lives in the dockpost organization.
 dockpost:
   owner: dockpost
